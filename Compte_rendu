@@ -1,0 +1,56 @@
+Exercice pratique : projet ETL
+
+#Analyse des données
+
+L’analyse exploratoire du jeu de données montre qu’il contient 66 observations et 5 variables. Les variables ID_produit, Quantite_vendue et Prix_unitaire sont de type numérique, tandis que Nom_produit et Date_vente sont des variables textuelles. 
+L’analyse des valeurs manquantes révèle la présence de 10 valeurs manquantes dans la colonne Nom_produit, 1 dans Quantite_vendue et 6 dans Prix_unitaire. 
+Les statistiques descriptives indiquent que la quantité vendue varie entre 0 et 25 unités avec une moyenne de 13,77. La présence d’une valeur minimale de 0 peut indiquer une anomalie potentielle. 
+Par ailleurs, aucune ligne dupliquée n’a été détectée dans le jeu de données. Enfin, la colonne Date_vente est actuellement stockée sous forme de chaîne de caractères et devra être convertie en format datetime pour permettre une analyse temporelle correcte.
+
+
+#Traitement des valeurs manquantes
+Afin d’améliorer la qualité du jeu de données, les valeurs manquantes ont été traitées selon la nature de chaque variable. 
+Les valeurs manquantes de la variable Nom_produit ont été remplacées par la valeur "Inconnu", car il s’agit d’une variable catégorielle.
+La valeur manquante de Quantite_vendue a été remplacée par la moyenne de la variable afin de conserver la distribution globale des données. 
+Les valeurs manquantes de Prix_unitaire ont été remplacées par la médiane, cette mesure étant plus robuste face aux valeurs extrêmes.
+
+# Détection des valeurs aberrantes (Outliers)
+La détection des valeurs aberrantes a été réalisée à l’aide de la méthode IQR (Interquartile Range). 
+Les bornes calculées pour la variable Quantite_vendue sont #[-5 ; 35] et pour Prix_unitaire [-1,88 ; 73,12]. 
+L’analyse montre qu’aucune observation ne dépasse ces limites, ce qui indique l’absence de valeurs aberrantes dans le jeu de données.
+Les données ont donc été conservées sans suppression.
+
+#Suppression des doublons
+
+Une recherche de doublons a été effectuée à deux niveaux :
+(1) doublons exacts (lignes strictement identiques) et
+(2) doublons métier sur la clé (ID_produit, Date_vente), représentant une vente d’un produit à une date donnée.
+Les résultats montrent l’absence de doublons dans les deux cas (0 doublon détecté). Aucun enregistrement n’a donc été supprimé.
+
+
+#Validation croisée :
+Après les différentes étapes de nettoyage (traitement des valeurs manquantes, détection des valeurs aberrantes et vérification des doublons), 
+une phase de validation a été réalisée afin de s’assurer de la cohérence du jeu de données.
+Les résultats montrent que le dataset contient 66 observations et 5 variables.
+ Aucune valeur manquante n’est présente dans les colonnes ID_produit, Nom_produit, Quantite_vendue, Prix_unitaire et Date_vente.
+De plus, aucune duplication n’a été détectée, ni au niveau des doublons exacts, ni au niveau des doublons métier définis par la clé (ID_produit, Date_vente).
+
+#Gestion des erreurs :
+
+Un système de journalisation a été mis en place à l’aide du module logging afin d’enregistrer les différentes étapes du pipeline ETL ainsi que les erreurs éventuelles. 
+Les erreurs sont capturées à l’aide d’un bloc try/except afin d’assurer la robustesse du pipeline et faciliter le diagnostic en cas de problème
+
+#Transformation 
+
+Des transformations ont été appliquées afin d’enrichir les données.
+Une nouvelle variable chiffre_affaires a été créée en multipliant la quantité vendue par le prix unitaire pour chaque vente. Cette transformation permet de mesurer la valeur financière des transactions.
+Une agrégation des ventes par date a ensuite été réalisée afin de calculer le chiffre d’affaires total et la quantité totale vendue par jour.
+La colonne Date_vente a été convertie en format datetime afin de permettre les analyses temporelles. Une date invalide a été détectée lors de la conversion.
+
+#Validation finale :
+
+Après le processus de nettoyage et de transformation, le jeu de données final contient 65 observations et 6 variables. 
+Les valeurs manquantes ont été traitées, les doublons vérifiés et les valeurs aberrantes contrôlées. 
+Une transformation a été réalisée afin de créer la variable chiffre_affaires, calculée comme le produit de la quantité vendue par le prix unitaire. Une agrégation des ventes par date a également été réalisée afin d’analyser l’évolution quotidienne du chiffre d’affaires.
+ Les données finales ne présentent plus de valeurs manquantes ni de doublons et sont cohérentes pour une analyse des ventes.
+

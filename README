@@ -1,0 +1,22 @@
+# Projet ETL - Analyse des ventes
+
+## Description
+Ce projet met en place un pipeline ETL permettant de nettoyer, transformer et analyser un jeu de données de ventes.
+
+## Étapes du pipeline
+1. Analyse exploratoire des données
+2. Traitement des valeurs manquantes
+3. Détection des valeurs aberrantes (méthode IQR)
+4. Vérification et suppression des doublons
+5. Validation de la qualité des données
+6. Transformations (calcul du chiffre d'affaires)
+7. Agrégation des ventes par date
+
+## Résultats
+- dataset nettoyé : dataset_final_etl.csv
+- agrégation des ventes : ventes_par_jour.csv
+
+## Technologies utilisées
+- Python
+- Pandas
+- Logging
